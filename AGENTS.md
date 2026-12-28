@@ -67,5 +67,6 @@ It is on you:
 - The subject says what changed, in the imperative mood.
 - Add a body only when the reason is not obvious from the diff. Then say why, in 2 to 4 lines.
 - Do not list files, restate the diff or report test results. The diff and CI show those.
+- Never commit on `main`. Work on a branch named `feature/...` or `bugfix/...`, then fast-forward `main` to it with `git merge --ff-only`.
 - One idea per commit. Fold a fix into the commit it fixes before you push. Do not stack catch-up commits.
 - Before you change code you do not understand, read its history with `git log -S` and `git blame`. The message says why it is there.

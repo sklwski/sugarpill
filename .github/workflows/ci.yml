@@ -27,6 +27,8 @@ jobs:
       - name: Install pre-commit
         run: pipx install pre-commit
       - name: Run the commit checks
+        env:
+          SKIP: no-commit-to-branch
         run: pre-commit run --all-files --show-diff-on-failure
 
   deny:
