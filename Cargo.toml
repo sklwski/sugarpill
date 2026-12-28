@@ -6,6 +6,12 @@ publish = false
 
 [dependencies]
 
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
 # `forbid` cannot be undone by an `#[allow]` in the code, so a rule stays a rule.
 [lints.rust]
 unsafe_code = "forbid"
