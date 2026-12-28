@@ -1,0 +1,29 @@
+#!/bin/sh
+MAX_SUBJECT_CHARS=50
+MAX_BODY_CHARS=72
+
+[ -n "$1" ] || { echo "usage: commit-msg <message file>" >&2; exit 2; }
+
+# Git itself decides what a trailer is, so no list of trailer names is kept here.
+if [ -n "$(git interpret-trailers --parse "$1")" ]; then
+    echo "commit message: no trailers" >&2
+    exit 1
+fi
+
+awk -v max_subject="$MAX_SUBJECT_CHARS" -v max_body="$MAX_BODY_CHARS" '
+function fail(text) { print "commit message: " text > "/dev/stderr"; failed = 1 }
+/^#/ { next }
+{ line[++count] = $0 }
+END {
+    subject = line[1]
+    if (length(subject) > max_subject) fail("subject is longer than " max_subject " characters")
+    if (subject !~ /^[A-Z]/) fail("subject must start with a capital letter")
+    if (subject ~ /\.$/) fail("subject must not end with a period")
+    if (subject ~ /^[A-Za-z]+(\([^)]*\))?!?:/) fail("subject must not have a prefix")
+    if (subject ~ /^(fixup|squash)! /) fail("fold the commit into the one it fixes")
+    if (count > 1 && line[2] != "") fail("put a blank line after the subject")
+    for (row = 3; row <= count; row++) {
+        if (length(line[row]) > max_body) fail("line " row " is longer than " max_body " characters")
+    }
+    exit failed
+}' "$1"

@@ -1,0 +1,57 @@
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-shebang-scripts-are-executable
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+
+  - repo: local
+    hooks:
+      - id: whitespace-errors
+        name: whitespace errors
+        entry: git diff --cached --check
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: commit-message
+        name: commit message
+        entry: scripts/check-commit-message
+        language: script
+        stages: [commit-msg]
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --check
+        language: system
+        files: '(\.rs|Cargo\.toml|rustfmt\.toml)$'
+        pass_filenames: false
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --locked --all-targets -- -D warnings
+        language: system
+        files: '(\.rs|Cargo\.toml|Cargo\.lock|clippy\.toml|rust-toolchain\.toml)$'
+        pass_filenames: false
+      - id: cargo-test
+        name: cargo test
+        entry: cargo test --locked
+        language: system
+        files: '(\.rs|Cargo\.toml|Cargo\.lock|rust-toolchain\.toml|SPEC_V1\.md)$'
+        pass_filenames: false
+        stages: [pre-commit, pre-push]
+      - id: cargo-deny
+        name: cargo deny
+        entry: cargo deny check
+        language: system
+        always_run: true
+        pass_filenames: false
+        stages: [pre-push]
