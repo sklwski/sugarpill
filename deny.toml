@@ -1,0 +1,16 @@
+[advisories]
+yanked = "deny"
+
+[licenses]
+allow = ["MIT", "Apache-2.0", "BSD-3-Clause", "0BSD", "ISC", "Unicode-3.0"]
+unused-allowed-license = "allow"
+
+[licenses.private]
+ignore = true
+
+[bans]
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

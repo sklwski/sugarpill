@@ -1,0 +1,18 @@
+too-many-lines-threshold = 40
+
+# The function body is level 1, so 3 levels inside a free function is 4.
+# An `impl` block adds one level, so a method gets one level less.
+excessive-nesting-threshold = 4
+
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-indexing-slicing-in-tests = true
+
+allowed-idents-below-min-chars = ["i"]
+
+disallowed-names = ["data", "info", "tmp", "best"]
+
+disallowed-methods = [
+    { path = "tokio::spawn", reason = "a detached task hides its errors" },
+    { path = "std::thread::spawn", reason = "a detached thread hides its errors" },
+]
