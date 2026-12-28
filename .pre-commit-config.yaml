@@ -48,7 +48,7 @@ repos:
         name: cargo test
         entry: cargo test --locked
         language: system
-        files: '(\.rs|Cargo\.toml|Cargo\.lock|rust-toolchain\.toml)$'
+        files: '(\.rs|Cargo\.toml|Cargo\.lock|rust-toolchain\.toml|lint-exceptions\.toml)$'
         pass_filenames: false
         stages: [pre-commit, pre-push]
       - id: cargo-deny

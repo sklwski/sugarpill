@@ -46,6 +46,7 @@ Run `pre-commit run --all-files --hook-stage pre-push` before every push. It add
 - A new test must fail without your change. Give it the sugar pill first: run it on the base commit.
 - A failing check is yours until proven otherwise. Never assume it was already broken.
 - Never loosen or skip a check to make it pass. If a check looks wrong, say so and stop.
+- Never add an `#[expect]`, or an entry in `lint-exceptions.toml`, without the owner's approval. Say which lint you need and why, then stop.
 
 ## Comments
 

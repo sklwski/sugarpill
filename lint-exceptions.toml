@@ -1,0 +1,1 @@
+# Only the owner adds an entry. Each `#[expect(clippy::...)]` in src/ needs one.
