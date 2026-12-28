@@ -13,10 +13,11 @@ A test that passes on the sugar pill proves nothing, so it is thrown away.
 Only a test that fails on the base and passes on the change counts.
 
 sugarpill is a small local daemon.
-It takes the Jira tickets assigned to you, runs `pi` coding agents on them in git worktrees, and opens GitLab merge requests.
+It takes the GitHub issues assigned to you, runs `pi` coding agents on them in git worktrees, and opens draft pull requests.
 
 **Status:** specs only, no code yet.
 
-- [specs/jira-to-gitlab.md](specs/jira-to-gitlab.md): the Rust MVP, from ticket to merge request.
+- [specs/github-issue-to-pr.md](specs/github-issue-to-pr.md): the Rust MVP, from GitHub issue to pull request.
+- [specs/jira-to-gitlab.md](specs/jira-to-gitlab.md): the same from Jira ticket to GitLab merge request.
 - [specs/blind-testers.md](specs/blind-testers.md): blind testers and the sugar pill gate.
 - [AGENTS.md](AGENTS.md): how the code stays dreadfully simple.

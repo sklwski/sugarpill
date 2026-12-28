@@ -5,13 +5,13 @@ sugarpill is dreadfully simple on purpose. If a change makes it harder to read t
 ## What simple means here
 
 - One binary, one loop, one job at a time. No worker pools, channels, actors or background tasks.
-- One file per outside thing: `git.rs`, `pi.rs`, `jira.rs`, `gitlab.rs`, `state.rs`. Add a file only for a new outside thing.
+- One file per outside thing: `git.rs`, `pi.rs`, `github.rs`, `state.rs`, and later `jira.rs` and `gitlab.rs`. Add a file only for a new outside thing.
 - State is one JSON file. No database, cache or queue.
 - Shell out to `git` and `pi`. Do not add a library for something a command already does.
 - A `match` beats a trait. A plain `struct` beats a generic. A `for` loop beats a long iterator chain.
 - No trait, generic or macro of our own until two real cases exist side by side in the code.
 - Write the second case as plain code next to the first. Then look at what they share, and abstract only that.
-  Example: write the GitHub issue source next to `jira.rs`. Only when both exist, ask what they have in common.
+  Example: write the Jira source next to `github.rs`. Only when both exist, ask what they have in common.
 - Prompts are plain strings next to the code that sends them.
 - A rule the daemon can check goes into Rust code, not into a prompt.
 
