@@ -40,7 +40,7 @@ sugarpill is dreadfully simple on purpose. If a change makes it harder to read t
 ## Checks
 
 Install the tools once: `pipx install pre-commit` and `cargo install cargo-deny --locked`. Then run `pre-commit install`.
-Run `pre-commit run --all-files` before every commit. CI runs the same command.
+`cargo lint` is the quick clippy run while you work. Run `pre-commit run --all-files` before every commit. CI runs the same command.
 Run `pre-commit run --all-files --hook-stage pre-push` before every push. It adds `cargo deny`.
 
 - A new test must fail without your change. Give it the sugar pill first: run it on the base commit.
