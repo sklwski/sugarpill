@@ -9,7 +9,9 @@ sugarpill is dreadfully simple on purpose. If a change makes it harder to read t
 - State is one JSON file. No database, cache or queue.
 - Shell out to `git` and `pi`. Do not add a library for something a command already does.
 - A `match` beats a trait. A plain `struct` beats a generic. A `for` loop beats a long iterator chain.
-- No trait, generic or macro of our own until a second real case exists in the code.
+- No trait, generic or macro of our own until two real cases exist side by side in the code.
+- Write the second case as plain code next to the first. Then look at what they share, and abstract only that.
+  Example: write the GitHub issue source next to `jira.rs`. Only when both exist, ask what they have in common.
 - Prompts are plain strings next to the code that sends them.
 - A rule the daemon can check goes into Rust code, not into a prompt.
 
