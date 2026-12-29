@@ -28,8 +28,9 @@ The first target repository is sugarpill itself.
   - Read only the title and the body. Never read comments.
   - Skip pull requests. The issues endpoint lists them too.
   - Refuse to start when `GITHUB_OWNER` is empty, so an empty value never means everyone.
-- **No secrets in the agent:** The App key and the tokens never reach `pi`.
+- **No secrets in the agent:** The daemon never passes the App key or a token to `pi`. It does not sandbox `pi`.
   - The only children that get a token are the `git` calls that talk to `origin`. They get it in `GIT_CONFIG_*` environment variables, not in their arguments.
+  - Those `git` calls run with `-c credential.helper=` and `GIT_TERMINAL_PROMPT=0`, so a rejected token never falls back to your own credentials and never waits for a prompt.
 - **No merging:** sugarpill never merges a pull request and never turns on auto-merge.
 - **Minimal dependencies:** `tokio`, `reqwest` (with rustls), `serde`, `serde_json`, `dotenvy`, `anyhow`, `tracing`, `tracing-subscriber`.
   - `git`, `pi` and `openssl` must be on `PATH`. `openssl` signs the App token request.
