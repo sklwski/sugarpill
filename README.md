@@ -23,3 +23,10 @@ It takes the GitHub issues assigned to you, runs `pi` coding agents on them in g
 - [AGENTS.md](AGENTS.md): how the code stays dreadfully simple.
 
 Sugarpill is licensed under the [MIT license](LICENSE).
+
+## Known limitations
+
+sugarpill does not sandbox the agent.
+The agent runs with the environment and the file access of the daemon, which are yours.
+It can read your environment variables and your files, such as `~/.ssh` and `~/.config`.
+Run the agent command inside a sandbox, and keep the GitHub App key where the agent cannot read it.
