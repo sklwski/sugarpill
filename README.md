@@ -21,3 +21,5 @@ It takes the GitHub issues assigned to you, runs `pi` coding agents on them in g
 - [specs/jira-to-gitlab.md](specs/jira-to-gitlab.md): the same from Jira ticket to GitLab merge request.
 - [specs/blind-testers.md](specs/blind-testers.md): blind testers and the sugar pill gate.
 - [AGENTS.md](AGENTS.md): how the code stays dreadfully simple.
+
+Sugarpill is licensed under the [MIT license](LICENSE).
