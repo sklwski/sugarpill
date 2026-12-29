@@ -1,12 +1,14 @@
 /.cargo/ @sklwski
 /.editorconfig @sklwski
 /.github/ @sklwski
+/.gitignore @sklwski
 /.pre-commit-config.yaml @sklwski
 /AGENTS.md @sklwski
 /Cargo.lock @sklwski
 /Cargo.toml @sklwski
 /clippy.toml @sklwski
 /deny.toml @sklwski
+/LICENSE @sklwski
 /lint-exceptions.toml @sklwski
 /rust-toolchain.toml @sklwski
 /rustfmt.toml @sklwski
